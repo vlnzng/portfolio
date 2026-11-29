@@ -15,6 +15,14 @@ html {
      .scroll-container clips the wide track instead. */
 }
 
+/* Desktop pan engine only: prevent accidental browser back/forward history
+   swipes while panning horizontally on a trackpad. Lenis applies this class
+   only when active on the home page, leaving mobile, reduced motion and
+   subpages (/imprint, /privacy, /404) unaffected. */
+html.lenis {
+  overscroll-behavior-x: none;
+}
+
 body {
   min-width: 320px;
   font-family: var(--font-body);
