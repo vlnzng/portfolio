@@ -207,9 +207,11 @@ function initEngine(returnY: number | null, markScrollSettled: () => void): void
     const spin = clamp((t - 0.5) / 0.25, 0, 1); // ↓ → → finishes with the phrase break
     if (cueArrow) cueArrow.style.transform = `rotate(${lerp(0, -90, spin)}deg)`;
     cue.classList.toggle('is-broken', t > 0.6);
-    const fade = panX > 0 ? clamp(1 - panX / (panelW * 0.35), 0, 1) : 1;
+    const fade = panX > 0 ? clamp(1 - panX / (panelW * 0.25), 0, 1) : 1;
     cue.style.opacity = String(fade);
-    cue.style.pointerEvents = fade < 0.2 ? 'none' : 'auto';
+    const interactive = fade >= 0.2;
+    cue.style.pointerEvents = interactive ? 'auto' : 'none';
+    cue.tabIndex = interactive ? 0 : -1;
   }
 
   // ---- horizontal progress (hidden during the morph, fills across the pan) ----

@@ -1,13 +1,14 @@
 ---
-// Hero statement + scroll hint in one line, bottom centre. desktop-engine.ts breaks
-// the phrase, turns the arrow and fades it; a click advances (morph, then panels).
+// Hero statement + scroll hint in one line, bottom left, on the hero's 5.5vw axis.
+// desktop-engine.ts breaks the phrase, turns the arrow and fades it; a click
+// advances (morph, then panels).
 // Hidden when stacked, where the statement lives in the hero.
 ---
 
 <button
   class="scrollcue"
   type="button"
-  aria-label="Learned the rules. Practising the exceptions. — scroll to explore"
+  aria-label="Learned the rules. Practising the exceptions. Scroll to explore."
   data-scrollcue
 >
   <span class="scrollcue__stack" aria-hidden="true">
@@ -20,21 +21,20 @@
 <style>
   .scrollcue {
     position: fixed;
-    left: 50%;
+    left: 5.5vw;
     /* 46px from 1080px up; tightens so it clears the hero text on short laptops */
     bottom: clamp(22px, 4.26vh, 46px);
-    transform: translateX(-50%);
     z-index: 60;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     background: none;
     border: 0;
     padding: 0;
     cursor: pointer;
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: max(clamp(19px, 1.55vw, 25px), calc(25 / 17 * var(--up)));
+    font-size: max(clamp(16px, 1.3vw, 20px), calc(20 / 17 * var(--up)));
     letter-spacing: 0.01em;
     color: var(--color-text);
   }
@@ -71,7 +71,7 @@
 
   /* gold throughout; the idle pulse only dips to 0.82, so it never greys out */
   .scrollcue__arrow {
-    font-size: max(20px, calc(20 / 17 * var(--up)));
+    font-size: max(17px, var(--up));
     line-height: 1;
     color: var(--color-accent);
     transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
