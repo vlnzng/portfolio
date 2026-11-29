@@ -128,20 +128,29 @@ button:focus-visible,
     /* 52px ≈ the rhythm between the text pieces below */
     --hero-text-top: calc(var(--hero-wm-top) + var(--wm-h) + 52px);
     /* the text block's measured height + a 28px gap, so the first paint is
-       right; scroll.ts corrects it for unusual wraps. Re-measure when the hero
-       copy changes. */
+       right; scroll.ts corrects it for unusual wraps. The breakpoints sit on
+       the copy's measured wraps; re-measure both when the hero copy changes. */
     --hero-text-h: 220px;
     --hero-portrait-top: calc(var(--hero-text-top) + var(--hero-text-h));
     --hero-portrait-h: 46svh;
   }
 
-  @media (max-width: 359px) {
+  /* the slogan wraps to three lines */
+  @media (max-width: 379px) {
+    :root {
+      --hero-text-h: 253px;
+    }
+  }
+
+  /* …and the eyebrow to two */
+  @media (max-width: 353px) {
     :root {
       --hero-text-h: 275px;
     }
   }
 
-  @media (min-width: 600px) {
+  /* the slogan fits one line */
+  @media (min-width: 667px) {
     :root {
       --hero-text-h: 187px;
     }

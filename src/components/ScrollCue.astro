@@ -11,11 +11,13 @@
   aria-label="Learned the rules. Practising the exceptions. Scroll to explore."
   data-scrollcue
 >
+  {/* arrow first: left-aligned, the stack is as wide as its longer phrase, so a
+      trailing arrow would sit after a gap */}
+  <span class="scrollcue__arrow" aria-hidden="true" data-scrollcue-arrow>&darr;</span>
   <span class="scrollcue__stack" aria-hidden="true">
     <span class="scrollcue__phrase scrollcue__phrase--rules">Learned the rules.</span>
     <span class="scrollcue__phrase scrollcue__phrase--exceptions">Practising the exceptions.</span>
   </span>
-  <span class="scrollcue__arrow" aria-hidden="true" data-scrollcue-arrow>&darr;</span>
 </button>
 
 <style>
