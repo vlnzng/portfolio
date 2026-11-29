@@ -5,9 +5,9 @@
 
 <section class="section hero" id="hero" aria-label="Hero">
   <div class="hero-text" data-hero-text>
-    <p class="hero-role">Product Designer &middot; UX/UI</p>
+    <p class="hero-role">AI-native Product Designer</p>
     <h1 class="hero-pitch">
-      Building clear, trustworthy digital tools <br />from user research to implementation.
+      From complex requirements <br />to working products.
     </h1>
     {/* only rendered on mobile / reduced motion — on desktop the statement lives in ScrollCue */}
     <p class="hero-statement" aria-label="Learned the rules. Practising the exceptions.">
@@ -46,12 +46,14 @@
     color: var(--color-accent);
   }
 
+  /* the slogan: shorter than the old pitch, so it runs a size up and tighter */
   .hero-pitch {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: max(clamp(22px, 2.1vw, 31px), calc(31 / 17 * var(--up)));
-    line-height: 1.5;
+    font-size: max(clamp(25px, 2.55vw, 38px), calc(38 / 17 * var(--up)));
+    line-height: 1.32;
+    letter-spacing: -0.005em;
     color: var(--color-text);
   }
 

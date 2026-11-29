@@ -122,20 +122,20 @@ button:focus-visible,
     /* the text block's measured height + a 28px gap, so the first paint is
        right; scroll.ts corrects it for unusual wraps. Re-measure when the hero
        copy changes. */
-    --hero-text-h: 253px;
+    --hero-text-h: 220px;
     --hero-portrait-top: calc(var(--hero-text-top) + var(--hero-text-h));
     --hero-portrait-h: 46svh;
   }
 
   @media (max-width: 359px) {
     :root {
-      --hero-text-h: 286px;
+      --hero-text-h: 275px;
     }
   }
 
   @media (min-width: 600px) {
     :root {
-      --hero-text-h: 220px;
+      --hero-text-h: 187px;
     }
   }
 
