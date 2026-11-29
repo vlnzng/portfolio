@@ -35,14 +35,27 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     <div class="c-right">
       <div class="cgroup reveal" style="--i:0">
         <p class="clabel">Email</p>
-        <a
-          class="cmail"
-          data-mail-user={mailUser}
-          data-mail-domain={mailDomain}
-          aria-label="Email Valentin Lenzing"
-        >
-          <span data-mail-text>{mailUser} [at] {mailDomain}</span>
-        </a>
+        <div class="cmail-row">
+          <a
+            class="cmail"
+            data-mail-user={mailUser}
+            data-mail-domain={mailDomain}
+            aria-label="Email Valentin Lenzing"
+          >
+            <span data-mail-text>{mailUser} [at] {mailDomain}</span>
+          </a>
+          {/* hidden until JS confirms Clipboard API support; status below announces result */}
+          <button
+            class="ccopy"
+            type="button"
+            aria-label="Copy email address"
+            data-copy-mail
+            hidden
+          >
+            <span class="ccopy-label" data-copy-label>Copy</span>
+          </button>
+        </div>
+        <p class="ccopy-status sr-only" role="status" aria-live="polite" data-copy-status></p>
       </div>
 
       <div class="cgroup reveal" style="--i:1">
@@ -62,12 +75,17 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
         <div class="cmeta-item">
           <p class="clabel">Based in</p>
           <p class="cmeta-value">Berlin Metropolitan Area</p>
-          <p class="cmeta-sub">Open to relocate</p>
+          <p class="cmeta-sub">DACH &middot; EU relocation or remote</p>
         </div>
         <div class="cmeta-item">
           <p class="clabel">Status</p>
           <p class="cmeta-value">Available immediately</p>
           <p class="cmeta-sub">Full-time</p>
+        </div>
+        <div class="cmeta-item">
+          <p class="clabel">Open to</p>
+          <p class="cmeta-value">Product Designer</p>
+          <p class="cmeta-sub">UX/UI Designer &middot; UX Engineer</p>
         </div>
       </div>
     </div>
@@ -89,6 +107,34 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     link.href = `mailto:${address}`;
     const text = link.querySelector<HTMLElement>('[data-mail-text]');
     if (text) text.textContent = address;
+
+    // One-click copy, shown only where the Clipboard API exists. If writing
+    // fails (permissions), the address is selected instead for a manual copy.
+    const copy = document.querySelector<HTMLButtonElement>('[data-copy-mail]');
+    const label = document.querySelector<HTMLElement>('[data-copy-label]');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    if (copy && label && navigator.clipboard) {
+      copy.hidden = false;
+      let resetTimer: number | undefined;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(address);
+          label.textContent = 'Copied';
+          copy.classList.add('is-done');
+          if (status) status.textContent = 'Email address copied';
+        } catch {
+          if (text) window.getSelection()?.selectAllChildren(text);
+          label.textContent = 'Selected';
+          if (status) status.textContent = 'Email address selected';
+        }
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          label.textContent = 'Copy';
+          copy.classList.remove('is-done');
+          if (status) status.textContent = '';
+        }, 2200);
+      });
+    }
   }
 
   // Leaving for a legal page stores the scroll position, which scroll.ts restores
@@ -259,7 +305,7 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
   /* centred in the room beside the photo, so the free space splits evenly */
   .c-right {
     min-width: 0;
-    max-width: max(640px, calc(640 / 17 * var(--up)));
+    max-width: max(680px, calc(680 / 17 * var(--up)));
     width: 100%;
     margin-inline: auto;
   }
@@ -344,6 +390,45 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     background: var(--color-accent);
   }
 
+  /* the 16px row gap clears the address's -7px underline if the pill wraps */
+  .cmail-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+  }
+
+  /* copy pill, in the CTAs' rounded language */
+  .ccopy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 15px;
+    border: 1px solid rgb(217 179 108 / 0.45);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: max(11.5px, calc(11.5 / 17 * var(--up)));
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .ccopy[hidden] {
+    display: none;
+  }
+
+  .ccopy:hover,
+  .ccopy.is-done {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
   .clinks {
     display: flex;
     align-items: center;
@@ -381,10 +466,10 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     transform: translate(3px, -3px);
   }
 
-  /* based in / status, side by side */
+  /* based in / status / open to, side by side */
   .cmeta-row {
     display: flex;
-    gap: clamp(40px, 5vw, 72px);
+    gap: 24px clamp(24px, 2.6vw, 40px);
     flex-wrap: wrap;
   }
 
@@ -470,6 +555,10 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     .cmail {
       font-size: clamp(18px, 5.2vw, 28px);
       white-space: normal;
+    }
+
+    .ccopy {
+      min-height: 40px;
     }
 
     .clegal {
