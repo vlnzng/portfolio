@@ -52,11 +52,12 @@ const links = [
   }
 
   /* compact V/L home mark: the stacked layout's counterpart of the morphed
-     wordmark, fading in once the hero has scrolled away. The padding (offsets
-     pulled back to match) makes the 26px glyph a real tap target. */
+     wordmark, arriving with the bar once the hero wordmark has scrolled away.
+     The padding makes the 26px glyph a real tap target; the top offset centres
+     the glyph on the links' caps. */
   .nav-home {
     position: fixed;
-    top: calc(4px + env(safe-area-inset-top, 0px));
+    top: calc(11px + env(safe-area-inset-top, 0px));
     left: calc(6px + env(safe-area-inset-left, 0px));
     z-index: 62;
     padding: 10px;
@@ -80,7 +81,9 @@ const links = [
     color: var(--color-accent);
   }
 
-  .nav-home.is-visible {
+  /* focus shows it too: Tab from the top lands here before the bar */
+  .nav-home.is-visible,
+  .nav-home:focus-visible {
     opacity: 1;
     pointer-events: auto;
     transform: none;
@@ -237,6 +240,52 @@ const links = [
       pointer-events: none;
       z-index: -1;
     }
+
+    /* the bar (scrim included) and the V/L mark arrive together once the hero
+       wordmark has scrolled away; navigation.ts sets .is-visible. Hidden only
+       with JS, and focus brings it back for keyboard users. The glide sits on
+       the list, not the bar: a transform on .navbar would become the scrim's
+       containing block and shift it while moving. */
+    :global(html.js) .navbar {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    :global(html.js) .navbar__list {
+      transform: translateY(-8px);
+      transition: transform 0.3s var(--ease-glide);
+    }
+
+    :global(html.js) .navbar.is-visible,
+    :global(html.js) .navbar:focus-within {
+      opacity: 1;
+    }
+
+    :global(html.js) :is(.navbar.is-visible, .navbar:focus-within) .navbar__list {
+      transform: none;
+    }
+
+    /* .navbar__list re-enables taps for the desktop bar; a hidden bar must not
+       catch taps at the top of the hero */
+    :global(html.js) .navbar:not(.is-visible):not(:focus-within) .navbar__list {
+      pointer-events: none;
+    }
+
+    /* no load-in stagger here: the items arrive with the bar */
+    :global(html.js) .navbar__item {
+      opacity: 1;
+      translate: none;
+      transition: color 0.22s ease;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .navbar,
+    :global(html.js) .navbar__list,
+    .nav-home {
+      transition: none;
+      transform: none;
+    }
   }
 
   /* very narrow phones — keep all four items on one line, fully on-screen */
@@ -254,6 +303,15 @@ const links = [
     .navbar__item {
       font-size: 10px;
       letter-spacing: 0.04em;
+    }
+
+    /* the smaller mark sits optically centred on the 10px links */
+    .nav-home {
+      top: calc(9px + env(safe-area-inset-top, 0px));
+    }
+
+    .nav-home :global(svg) {
+      height: 22px;
     }
   }
 </style>

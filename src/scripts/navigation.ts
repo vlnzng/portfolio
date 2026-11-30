@@ -56,22 +56,11 @@ links.forEach((link) => {
   });
 });
 
-// Compact VL home mark (mobile): fade it in once the hero has scrolled out of
-// view. It's display:none on desktop, so toggling the class there is a no-op.
-const navHome = document.querySelector<HTMLElement>('[data-nav-home]');
-if (navHome) {
-  const updateNavHome = (): void => {
-    navHome.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.55);
-  };
-  window.addEventListener('scroll', updateNavHome, { passive: true });
-  updateNavHome();
-}
+const desktopEngine = desktopQuery.matches && !prefersReducedMotion;
 
 // The engine owns the active state. Stacked, a thin band across the viewport
 // middle reports the section crossing it, which works however tall a section is
 // (a ratio threshold never fires for one taller than the viewport).
-const desktopEngine = desktopQuery.matches && !prefersReducedMotion;
-
 if (!desktopEngine) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -83,6 +72,22 @@ if (!desktopEngine) {
   );
 
   sections.forEach((section) => observer.observe(section));
+}
+
+// Stacked: the bar and the compact V/L home mark slide in together once the
+// hero wordmark has scrolled above the viewport, and hide again at the top. On
+// the engine the bar is always shown and the home mark is display: none.
+const navHome = document.querySelector<HTMLElement>('[data-nav-home]');
+const navbar = document.querySelector<HTMLElement>('.navbar');
+const wordmark = document.querySelector<HTMLElement>('[data-wordmark]');
+
+if (!desktopEngine && wordmark) {
+  new IntersectionObserver(([entry]) => {
+    if (!entry) return;
+    const visible = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+    navHome?.classList.toggle('is-visible', visible);
+    navbar?.classList.toggle('is-visible', visible);
+  }).observe(wordmark);
 }
 
 // Arrow keys step a panel at a time on the engine only; stacked sections are

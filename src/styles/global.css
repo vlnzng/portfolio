@@ -124,9 +124,10 @@ button:focus-visible,
      the same rhythm; the portrait absorbs the rest by running past the fold. */
   :root {
     --wm-h: clamp(5.5rem, 26vw, 9.5rem);
-    --hero-wm-top: clamp(46px, 8svh, 72px);
-    /* 52px ≈ the rhythm between the text pieces below */
-    --hero-text-top: calc(var(--hero-wm-top) + var(--wm-h) + 52px);
+    /* the bar stays hidden at the top, so the wordmark's margin above and the
+       gap below it can match */
+    --hero-wm-top: clamp(44px, 7.5svh, 66px);
+    --hero-text-top: calc(var(--hero-wm-top) + var(--wm-h) + 34px);
     /* the text block's measured height + a 28px gap, so the first paint is
        right; scroll.ts corrects it for unusual wraps. The breakpoints sit on
        the copy's measured wraps; re-measure both when the hero copy changes. */
