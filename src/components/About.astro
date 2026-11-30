@@ -6,43 +6,40 @@
 <section class="section about" id="about" aria-label="About">
   <h2 class="sr-only">About</h2>
   <div class="about-content">
-    <div class="ab-editorial">
-      <p class="ab-lead reveal reveal-x" style="--i:0">
-        I turn complex business and user requirements into working products,
-        <span class="ab-lead-accent">bridging strategy, design and code.</span>
+    <div class="ab-body">
+      <p class="ab-lead reveal reveal-x" style="--i:0">Bridging strategy, design and code.</p>
+      <p class="ab-copy reveal reveal-x" style="--i:1">
+        SaaS, apps or websites: I start from the decisions users have to make and work hands-on
+        from research to launch. My background spans media, business and computer science, so I
+        speak engineering with developers and explain the reasoning behind each design choice to
+        stakeholders.
       </p>
-
-      <div class="ab-columns">
-        <p class="ab-col reveal reveal-x" style="--i:1">
-          SaaS, apps or websites: I start from the decisions users have to make and work hands-on
-          from research to launch. My background spans media, business and computer science, so I
-          speak engineering with developers and explain the reasoning behind each design choice to
-          stakeholders.
-        </p>
-        <p class="ab-col reveal reveal-x" style="--i:2">
-          Away from the screen, I grew up in a board-game family and still go for complex strategy
-          games, the ones where you need to see the whole system before you move. What draws me to
-          product work is what I like about the credits of a film or video game: everyone adds their
-          part, and something comes out that people enjoy using.
-        </p>
-      </div>
+      <p class="ab-copy reveal reveal-x" style="--i:2">
+        Away from the screen, I grew up in a board-game family and still go for complex strategy
+        games, the ones where you need to see the whole system before you move. What draws me to
+        product work is what I like about the credits of a film or video game: everyone adds their
+        part, and something comes out that people enjoy using.
+      </p>
     </div>
 
     <div class="about-foot">
       <div class="ab-foot-col reveal" style="--i:3">
         <p class="ab-foot-label">Education</p>
-        <p class="ab-foot-line">M.Sc. Digital Media &middot; <span class="ab-school">TH&nbsp;Brandenburg</span></p>
-        <p class="ab-foot-line">B.Sc. Social Media Systems &middot; <span class="ab-school">TH&nbsp;Mittelhessen</span></p>
+        <div class="ab-edu-list">
+          <p class="ab-foot-line">
+            M.Sc. Digital Media<br />
+            <span class="soft">TH Brandenburg</span>
+          </p>
+          <p class="ab-foot-line">
+            B.Sc. Social Media Systems<br />
+            <span class="soft">TH Mittelhessen</span>
+          </p>
+        </div>
       </div>
       <div class="ab-foot-col reveal" style="--i:4">
         <p class="ab-foot-label">Languages</p>
         <p class="ab-foot-line">German &middot; native</p>
         <p class="ab-foot-line">English &middot; C1</p>
-      </div>
-      <div class="ab-foot-col reveal" style="--i:5">
-        <p class="ab-foot-label">Location</p>
-        <p class="ab-foot-line">Berlin Metropolitan Area</p>
-        <p class="ab-foot-line"><span class="soft">DACH &middot; EU relocation or remote</span></p>
       </div>
     </div>
   </div>
@@ -64,89 +61,54 @@
     flex-direction: column;
     /* `safe`: a column taller than the frame spills down, never up under the nav */
     justify-content: safe center;
-    gap: clamp(28px, 4.2vh, 56px);
+    gap: clamp(32px, 4.8vh, 56px);
     /* headroom under the fixed navbar, plus matching room below */
     padding: clamp(92px, 13vh, 144px) 0 clamp(56px, 8vh, 96px);
     z-index: 20;
   }
 
-  /* capped so ultra-wide screens keep the spread proportional */
-  .ab-editorial,
+  /* one calm reading column; whitespace and the gold labels carry the hierarchy */
+  .ab-body,
   .about-foot {
-    max-width: max(760px, calc(760 / 17 * var(--up)));
-    width: 100%;
+    max-width: max(58ch, calc(580 / 17 * var(--up)));
   }
 
-  /* the editorial lead: cream claim, gold resolution */
+  /* a short gold headline, clearly below the hero's h1 */
   .ab-lead {
-    margin: 0;
+    margin: 0 0 24px;
     max-width: none;
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: max(clamp(23px, 2.15vw, 33px), calc(33 / 17 * var(--up)));
-    line-height: 1.28;
-    letter-spacing: -0.012em;
-    color: var(--color-text);
-    text-wrap: pretty;
-  }
-
-  .ab-lead-accent {
+    font-weight: 500;
+    font-size: max(clamp(22px, 1.95vw, 28px), calc(28 / 17 * var(--up)));
+    line-height: 1.32;
+    letter-spacing: -0.01em;
     color: var(--color-accent);
+    /* where it wraps (phones), no lone "code." */
+    text-wrap: balance;
   }
 
-  /* hairline, then the body as two magazine columns */
-  .ab-columns {
-    margin-top: clamp(20px, 2.8vh, 32px);
-    padding-top: clamp(20px, 2.8vh, 30px);
-    border-top: 1px solid var(--color-border);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(28px, 2.8vw, 44px);
-    row-gap: 18px;
-  }
-
-  .ab-col {
-    margin: 0;
+  .ab-copy {
+    margin: 0 0 18px;
     max-width: none;
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: max(15.5px, calc(15.5 / 17 * var(--up)));
-    line-height: 1.72;
+    font-size: max(16px, calc(16 / 17 * var(--up)));
+    line-height: 1.74;
     color: var(--color-text-soft);
     text-wrap: pretty;
   }
 
-  /* below 1360px the 44vw column is under 600px: two columns would be too narrow */
-  @media (max-width: 1359px) {
-    .ab-columns {
-      grid-template-columns: 1fr;
-    }
-
-    .ab-col {
-      max-width: 58ch;
-    }
+  .ab-copy:last-child {
+    margin-bottom: 0;
   }
 
-  /* footer strip, divided by thin rules; Location gets room for its longer line */
+  /* two airy columns, no rules */
   .about-foot {
     display: grid;
-    grid-template-columns: 1.55fr 0.85fr 1.25fr;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: clamp(44px, 5.5vw, 84px);
     align-items: start;
-    padding-top: 26px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .ab-school {
-    white-space: nowrap;
-  }
-
-  .ab-foot-col {
-    padding-right: 22px;
-  }
-
-  .ab-foot-col + .ab-foot-col {
-    padding-left: 22px;
-    border-left: 1px solid var(--color-border);
   }
 
   .ab-foot-label {
@@ -159,111 +121,108 @@
     color: var(--color-accent);
   }
 
+  /* programme on line 1, university right beneath it */
+  .ab-edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .ab-foot-line {
     margin: 0 0 5px;
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: max(13px, calc(13 / 17 * var(--up)));
-    line-height: 1.5;
+    font-size: max(13.5px, calc(13.5 / 17 * var(--up)));
+    line-height: 1.48;
     color: var(--color-muted);
   }
 
-  .ab-foot-line:last-child {
+  .ab-foot-line:last-child,
+  .ab-edu-list .ab-foot-line {
     margin-bottom: 0;
   }
 
+  /* one step quieter, never tiny */
   .ab-foot-line .soft {
     color: var(--color-faint);
+    font-size: max(12.5px, calc(12.5 / 17 * var(--up)));
   }
 
   /* short or narrow desktop windows: the panel is a fixed 100vh box and the tall
      layout's spacing needs ~700px, so tighten */
   @media (max-height: 760px), (max-width: 1150px) {
     .about-content {
-      gap: clamp(14px, 2.2vh, 26px);
+      gap: clamp(20px, 3.2vh, 32px);
       padding: var(--nav-clearance) 0 clamp(24px, 3.5vh, 52px);
     }
 
     .ab-lead {
-      font-size: max(clamp(20px, 1.8vw, 26px), calc(26 / 17 * var(--up)));
+      margin-bottom: 18px;
+      font-size: max(clamp(20px, 1.8vw, 25px), calc(25 / 17 * var(--up)));
     }
 
-    .ab-columns {
-      margin-top: 16px;
-      padding-top: 16px;
-    }
-
-    .ab-col {
+    .ab-copy {
+      margin-bottom: 14px;
       font-size: max(15px, calc(15 / 17 * var(--up)));
-      line-height: 1.62;
-    }
-
-    .about-foot {
-      padding-top: 18px;
+      line-height: 1.64;
     }
 
     .ab-foot-label {
-      margin-bottom: 9px;
+      margin-bottom: 10px;
+    }
+
+    .ab-edu-list {
+      gap: 8px;
     }
   }
 
   @media (max-height: 660px) {
-    .ab-columns {
-      margin-top: 12px;
-      padding-top: 12px;
-      row-gap: 12px;
+    .ab-lead {
+      margin-bottom: 14px;
     }
 
-    .ab-col {
-      line-height: 1.54;
-    }
-
-    .about-foot {
-      padding-top: 14px;
+    .ab-copy {
+      margin-bottom: 12px;
+      line-height: 1.56;
     }
   }
 
   /* the shortest windows the engine still runs on */
   @media (max-height: 560px) {
+    .about-content {
+      gap: 18px;
+    }
+
     .ab-lead {
+      margin-bottom: 10px;
       font-size: clamp(18px, 1.65vw, 22px);
-      line-height: 1.24;
     }
 
-    .ab-columns {
-      margin-top: 10px;
-      padding-top: 10px;
-      row-gap: 8px;
-    }
-
-    .ab-col {
+    .ab-copy {
+      margin-bottom: 10px;
       font-size: 14px;
-      line-height: 1.46;
-    }
-
-    .about-foot {
-      padding-top: 12px;
+      line-height: 1.5;
     }
 
     .ab-foot-label {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+    }
+
+    .ab-edu-list {
+      gap: 5px;
+    }
+
+    .ab-foot-line {
+      font-size: 13px;
+      line-height: 1.4;
     }
   }
 
-  /* half-screen desktop: the column reclaims the slack beside the portrait and
-     the three-column footer gives up some padding */
+  /* half-screen desktop: the column reclaims the slack beside the portrait */
   @media (max-width: 1150px) {
     .about-content {
       left: 46vw;
       right: 3.5vw;
-    }
-
-    .ab-foot-col {
-      padding-right: 14px;
-    }
-
-    .ab-foot-col + .ab-foot-col {
-      padding-left: 14px;
     }
   }
 
@@ -277,50 +236,41 @@
       padding: 12vh 7vw 10vh;
     }
 
-    .ab-editorial,
+    .ab-body,
     .about-foot {
       max-width: none;
     }
 
     /* stacked: undo the compaction above */
     .ab-lead {
-      font-size: max(clamp(22px, 5.4vw, 30px), calc(30 / 17 * var(--up)));
+      margin-bottom: 24px;
+      font-size: max(clamp(22px, 5.4vw, 28px), calc(28 / 17 * var(--up)));
       line-height: 1.3;
     }
 
-    .ab-columns {
-      grid-template-columns: 1fr;
-      margin-top: 24px;
-      padding-top: 22px;
-      row-gap: 18px;
-    }
-
-    .ab-col {
+    .ab-copy {
+      margin-bottom: 18px;
       font-size: max(16px, calc(16 / 17 * var(--up)));
-      line-height: 1.72;
-      max-width: none;
+      line-height: 1.74;
     }
 
     .ab-foot-label {
       margin-bottom: 13px;
     }
 
+    .ab-edu-list {
+      gap: 10px;
+    }
+
+    .ab-foot-line {
+      font-size: max(13.5px, calc(13.5 / 17 * var(--up)));
+      line-height: 1.48;
+    }
+
     .about-foot {
       margin-top: 40px;
-      padding-top: 26px;
       grid-template-columns: 1fr;
-      gap: 26px;
-    }
-
-    .ab-foot-col {
-      padding-right: 0;
-    }
-
-    .ab-foot-col + .ab-foot-col {
-      padding-top: 22px;
-      padding-left: 0;
-      border-left: 0;
-      border-top: 1px solid var(--color-border);
+      gap: 28px;
     }
   }
 </style>
