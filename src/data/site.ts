@@ -1,6 +1,6 @@
 // Facts about the site that more than one file needs. Edit them here only.
 export const SITE = {
-  title: 'Valentin Lenzing · AI-native Product Designer (UX/UI)',
+  title: 'Valentin Lenzing · AI-native Product Designer (UX/UI & Code)',
   // Kept in two parts and joined client-side, so the address never appears
   // whole in the served HTML.
   emailUser: 'valentin.lenzing',

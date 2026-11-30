@@ -23,7 +23,7 @@ interface Props {
 
 const {
   title = SITE.title,
-  description = 'Portfolio of Valentin Lenzing, AI-native Product Designer (UX/UI) near Berlin. From complex requirements to working products, bridging strategy, design and code.',
+  description = 'Portfolio of Valentin Lenzing, AI-native Product Designer (UX/UI & Code) near Berlin. From complex requirements to working products, bridging strategy, design and code.',
   ogImage = '/og-image.jpg',
   initialModalSlug,
   notFound = false,
@@ -61,7 +61,7 @@ const ogURL = new URL(Astro.url.pathname, site);
     <meta property="og:image" content={new URL(ogImage, site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Valentin Lenzing · AI-native Product Designer (UX/UI): From complex requirements to working products." />
+    <meta property="og:image:alt" content="Valentin Lenzing · AI-native Product Designer (UX/UI & Code): From complex requirements to working products." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -79,7 +79,7 @@ const ogURL = new URL(Astro.url.pathname, site);
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: 'Valentin Lenzing',
-        jobTitle: 'AI-native Product Designer (UX/UI)',
+        jobTitle: 'AI-native Product Designer (UX/UI & Code)',
         description: 'From complex requirements to working products.',
         url: site.href,
         sameAs: [SITE.social.linkedin, SITE.social.github],
