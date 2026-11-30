@@ -75,17 +75,12 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
         <div class="cmeta-item">
           <p class="clabel">Based in</p>
           <p class="cmeta-value">Berlin Metropolitan Area</p>
-          <p class="cmeta-sub">DACH &middot; EU relocation or remote</p>
-        </div>
-        <div class="cmeta-item">
-          <p class="clabel">Status</p>
-          <p class="cmeta-value">Available immediately</p>
-          <p class="cmeta-sub">Full-time</p>
+          <p class="cmeta-sub">Open to relocate or remote</p>
         </div>
         <div class="cmeta-item">
           <p class="clabel">Open to</p>
-          <p class="cmeta-value">Product Designer</p>
-          <p class="cmeta-sub">UX/UI Designer &middot; UX Engineer</p>
+          <p class="cmeta-value">Product Designer &middot; UX/UI &middot; UX Engineer</p>
+          <p class="cmeta-sub">Full-time or freelance &middot; Available immediately</p>
         </div>
       </div>
     </div>
@@ -310,10 +305,10 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     margin-inline: auto;
   }
 
+  /* spacing and the gold labels separate the groups; the email underline
+     stays the only line */
   .cgroup + .cgroup {
-    margin-top: 26px;
-    padding-top: 26px;
-    border-top: 1px solid var(--color-border);
+    margin-top: clamp(32px, 4.2vh, 46px);
   }
 
   .clabel {
@@ -466,10 +461,10 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     transform: translate(3px, -3px);
   }
 
-  /* based in / status / open to, side by side */
+  /* based in / open to, side by side */
   .cmeta-row {
     display: flex;
-    gap: 24px clamp(24px, 2.6vw, 40px);
+    gap: 24px clamp(36px, 4.5vw, 64px);
     flex-wrap: wrap;
   }
 
@@ -558,7 +553,8 @@ const { emailUser: mailUser, emailDomain: mailDomain } = SITE;
     }
 
     .ccopy {
-      min-height: 40px;
+      min-height: 36px;
+      padding: 5px 14px;
     }
 
     .clegal {
