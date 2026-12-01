@@ -10,36 +10,31 @@
       <p class="ab-lead reveal reveal-x" style="--i:0">Bridging strategy, design and code.</p>
       <p class="ab-copy reveal reveal-x" style="--i:1">
         SaaS, apps or websites: I start from the decisions users have to make and work hands-on
-        from research to launch. My background spans media, business and computer science, so I
-        speak engineering with developers and explain the reasoning behind each design choice to
-        stakeholders.
+        from research to launch. With a background in media, business and computer science, I
+        speak engineering with developers and explain design choices clearly to stakeholders.
       </p>
       <p class="ab-copy reveal reveal-x" style="--i:2">
         Away from the screen, I grew up in a board-game family and still go for complex strategy
-        games, the ones where you need to see the whole system before you move. What draws me to
-        product work is what I like about the credits of a film or video game: everyone adds their
-        part, and something comes out that people enjoy using.
+        games where you have to see the whole system before you move. I love product work for the
+        same reason I love film and game credits: everyone adds their part, and something people
+        enjoy using comes out.
       </p>
     </div>
 
     <div class="about-foot">
       <div class="ab-foot-col reveal" style="--i:3">
         <p class="ab-foot-label">Education</p>
-        <div class="ab-edu-list">
-          <p class="ab-foot-line">
-            M.Sc. Digital Media<br />
-            <span class="soft">TH Brandenburg</span>
-          </p>
-          <p class="ab-foot-line">
-            B.Sc. Social Media Systems<br />
-            <span class="soft">TH Mittelhessen</span>
-          </p>
-        </div>
+        <p class="ab-foot-line">
+          M.Sc. Digital Media <span class="soft">&middot; <span class="ab-school">TH&nbsp;Brandenburg</span></span>
+        </p>
+        <p class="ab-foot-line">
+          B.Sc. Social Media Systems <span class="soft">&middot; <span class="ab-school">TH&nbsp;Mittelhessen</span></span>
+        </p>
       </div>
       <div class="ab-foot-col reveal" style="--i:4">
         <p class="ab-foot-label">Languages</p>
-        <p class="ab-foot-line">German &middot; native</p>
-        <p class="ab-foot-line">English &middot; C1</p>
+        <p class="ab-foot-line">German <span class="soft">&middot; native</span></p>
+        <p class="ab-foot-line">English <span class="soft">&middot; C1</span></p>
       </div>
     </div>
   </div>
@@ -70,30 +65,30 @@
   /* one calm reading column; whitespace and the gold labels carry the hierarchy */
   .ab-body,
   .about-foot {
-    max-width: max(58ch, calc(580 / 17 * var(--up)));
+    width: 100%;
+    max-width: max(60ch, calc(600 / 17 * var(--up)));
   }
 
-  /* a short gold headline, clearly below the hero's h1 */
+  /* a short gold headline: holds its own beside the portrait, below the hero's h1 */
   .ab-lead {
     margin: 0 0 24px;
     max-width: none;
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: max(clamp(22px, 1.95vw, 28px), calc(28 / 17 * var(--up)));
-    line-height: 1.32;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    font-size: max(clamp(25px, 2.25vw, 33px), calc(33 / 17 * var(--up)));
+    line-height: 1.28;
+    letter-spacing: -0.012em;
     color: var(--color-accent);
-    /* where it wraps (phones), no lone "code." */
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   .ab-copy {
-    margin: 0 0 18px;
+    margin: 0 0 22px;
     max-width: none;
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: max(16px, calc(16 / 17 * var(--up)));
-    line-height: 1.74;
+    font-size: max(17px, var(--up));
+    line-height: 1.78;
     color: var(--color-text-soft);
     text-wrap: pretty;
   }
@@ -102,12 +97,11 @@
     margin-bottom: 0;
   }
 
-  /* two airy columns, no rules */
+  /* spans the text measure, Languages on its right edge; no rules */
   .about-foot {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    column-gap: clamp(44px, 5.5vw, 84px);
+    grid-template-columns: 1fr auto;
+    column-gap: clamp(32px, 4vw, 64px);
     align-items: start;
   }
 
@@ -121,58 +115,46 @@
     color: var(--color-accent);
   }
 
-  /* programme on line 1, university right beneath it */
-  .ab-edu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
   .ab-foot-line {
-    margin: 0 0 5px;
+    margin: 0 0 6px;
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: max(13.5px, calc(13.5 / 17 * var(--up)));
-    line-height: 1.48;
+    font-size: max(14px, calc(14 / 17 * var(--up)));
+    line-height: 1.55;
     color: var(--color-muted);
   }
 
-  .ab-foot-line:last-child,
-  .ab-edu-list .ab-foot-line {
+  .ab-foot-line:last-child {
     margin-bottom: 0;
   }
 
-  /* one step quieter, never tiny */
   .ab-foot-line .soft {
     color: var(--color-faint);
-    font-size: max(12.5px, calc(12.5 / 17 * var(--up)));
   }
 
-  /* short or narrow desktop windows: the panel is a fixed 100vh box and the tall
-     layout's spacing needs ~700px, so tighten */
+  .ab-school {
+    white-space: nowrap;
+  }
+
+  /* short or narrow desktop windows: the panel is a fixed 100vh box, so the
+     spacing tightens first and the type only below that */
   @media (max-height: 760px), (max-width: 1150px) {
     .about-content {
-      gap: clamp(20px, 3.2vh, 32px);
+      gap: clamp(20px, 3.6vh, 36px);
       padding: var(--nav-clearance) 0 clamp(24px, 3.5vh, 52px);
     }
 
     .ab-lead {
       margin-bottom: 18px;
-      font-size: max(clamp(20px, 1.8vw, 25px), calc(25 / 17 * var(--up)));
     }
 
     .ab-copy {
-      margin-bottom: 14px;
-      font-size: max(15px, calc(15 / 17 * var(--up)));
-      line-height: 1.64;
+      margin-bottom: 16px;
+      line-height: 1.68;
     }
 
     .ab-foot-label {
       margin-bottom: 10px;
-    }
-
-    .ab-edu-list {
-      gap: 8px;
     }
   }
 
@@ -183,6 +165,7 @@
 
     .ab-copy {
       margin-bottom: 12px;
+      font-size: 16px;
       line-height: 1.56;
     }
   }
@@ -190,17 +173,17 @@
   /* the shortest windows the engine still runs on */
   @media (max-height: 560px) {
     .about-content {
-      gap: 18px;
+      gap: 20px;
     }
 
     .ab-lead {
       margin-bottom: 10px;
-      font-size: clamp(18px, 1.65vw, 22px);
+      font-size: 22px;
     }
 
     .ab-copy {
       margin-bottom: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.5;
     }
 
@@ -208,11 +191,8 @@
       margin-bottom: 7px;
     }
 
-    .ab-edu-list {
-      gap: 5px;
-    }
-
     .ab-foot-line {
+      margin-bottom: 4px;
       font-size: 13px;
       line-height: 1.4;
     }
@@ -223,6 +203,15 @@
     .about-content {
       left: 46vw;
       right: 3.5vw;
+    }
+
+    /* keeps the longer degree on one line down to 821px */
+    .about-foot {
+      column-gap: 24px;
+    }
+
+    .ab-foot-line {
+      font-size: clamp(13px, 1.55vw, 14px);
     }
   }
 
@@ -252,25 +241,23 @@
       margin-bottom: 18px;
       font-size: max(16px, calc(16 / 17 * var(--up)));
       line-height: 1.74;
+      hyphens: auto;
     }
 
     .ab-foot-label {
       margin-bottom: 13px;
     }
 
-    .ab-edu-list {
-      gap: 10px;
-    }
-
     .ab-foot-line {
-      font-size: max(13.5px, calc(13.5 / 17 * var(--up)));
-      line-height: 1.48;
+      margin-bottom: 6px;
+      font-size: max(14px, calc(14 / 17 * var(--up)));
+      line-height: 1.55;
     }
 
     .about-foot {
-      margin-top: 40px;
+      margin-top: 38px;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 26px;
     }
   }
 </style>
