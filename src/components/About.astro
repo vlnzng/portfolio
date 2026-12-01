@@ -16,8 +16,8 @@
       <p class="ab-copy reveal reveal-x" style="--i:2">
         Away from the screen, I grew up in a board-game family and still go for complex strategy
         games where you have to see the whole system before you move. I love product work for the
-        same reason I love film and game credits: everyone adds their part, and something people
-        enjoy using comes out.
+        same reason I love film and game credits: everyone adds their part, and something comes
+        out that people enjoy using.
       </p>
     </div>
 
@@ -25,10 +25,10 @@
       <div class="ab-foot-col reveal" style="--i:3">
         <p class="ab-foot-label">Education</p>
         <p class="ab-foot-line">
-          M.Sc. Digital Media <span class="soft">&middot; <span class="ab-school">TH&nbsp;Brandenburg</span></span>
+          M.Sc. Digital Media <span class="soft">&middot;&nbsp;<span class="ab-school">TH&nbsp;Brandenburg</span></span>
         </p>
         <p class="ab-foot-line">
-          B.Sc. Social Media Systems <span class="soft">&middot; <span class="ab-school">TH&nbsp;Mittelhessen</span></span>
+          B.Sc. Social Media Systems <span class="soft">&middot;&nbsp;<span class="ab-school">TH&nbsp;Mittelhessen</span></span>
         </p>
       </div>
       <div class="ab-foot-col reveal" style="--i:4">
@@ -97,11 +97,12 @@
     margin-bottom: 0;
   }
 
-  /* spans the text measure, Languages on its right edge; no rules */
+  /* two airy columns, no rules */
   .about-foot {
     display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: clamp(32px, 4vw, 64px);
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: clamp(44px, 5vw, 76px);
     align-items: start;
   }
 
@@ -207,7 +208,7 @@
 
     /* keeps the longer degree on one line down to 821px */
     .about-foot {
-      column-gap: 24px;
+      column-gap: clamp(32px, 4vw, 44px);
     }
 
     .ab-foot-line {
